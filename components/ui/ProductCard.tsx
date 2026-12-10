@@ -15,9 +15,12 @@ import ProductCardPhoto from "./ProductCardPhoto";
 import { purchaseContents } from "@/lib/purchase-contents";
 import { useStorefront } from "@/components/StorefrontProvider";
 import { productDisplayName, productOptions, hasCrochetDesignOptions } from '@/lib/product-variants';
+import cardExtensions from '@/data/product-card-extensions.json';
 import reviewedHoverPhotos from '@/data/product-card-hover.json';
 import { productPhotoFraming } from '@/lib/product-photo-framing';
 import { isSizeSoldOut, isProductSoldOut, getFirstAvailableSize } from "@/lib/stock";
+
+const extendedCardPhotos: Partial<Record<string, { src: string; srcSet: string; width: number; height: number }>> = cardExtensions;
 
 export interface ProductCardProps {
   product: Product;
@@ -56,9 +59,11 @@ export default function ProductCard({
   const [hoverRequested,setHoverRequested]=useState(false);
   const [readyHoverSrc,setReadyHoverSrc]=useState<string|null>(null);
   const cardImage=product.cardImage || product.image;
+  const cardExtension = extendedCardPhotos[cardImage];
   const framing=productPhotoFraming(product,cardImage);
   const reviewed=(reviewedHoverPhotos as Record<string,{primary:string;alternate:string}>)[product.id];
   const hoverSrc=!framing&&reviewed?.primary===cardImage?reviewed.alternate:null;
+  const hoverExtension = hoverSrc ? extendedCardPhotos[hoverSrc] : undefined;
 
   useEffect(() => {
     const unsub = subscribeWishlist(() => setWishlistTick((t) => t + 1));
@@ -101,7 +106,10 @@ export default function ProductCard({
           {/* Keep the model visible until the reviewed alternate has decoded. */}
           <ProductCardPhoto
             key={cardImage}
-            src={cardImage}
+            src={cardExtension?.src ?? cardImage}
+            srcSet={cardExtension?.srcSet}
+            width={cardExtension?.width}
+            height={cardExtension?.height}
             alt={product.name}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
@@ -109,7 +117,28 @@ export default function ProductCard({
             sizes={imageSizes}
             className="absolute inset-0 w-full h-full object-contain"
           />
-          {hoverRequested&&hoverSrc&&<ResponsiveImage src={hoverSrc} alt={`${product.name} alternate model view`} sizes={imageSizes} loading="eager" decoding="async" onLoad={async e=>{const img=e.currentTarget;try{await img.decode();if(img.naturalWidth>0)setReadyHoverSrc(hoverSrc);}catch{/* Keep the original photo visible if decoding fails. */}}} className={`absolute inset-0 w-full h-full object-contain bg-[#F2ECE1] pointer-events-none motion-safe:transition-opacity motion-safe:duration-500 ${hovered&&readyHoverSrc===hoverSrc?'opacity-100':'opacity-0'}`}/>}
+          {hoverRequested && hoverSrc && (
+            <ResponsiveImage
+              src={hoverExtension?.src ?? hoverSrc}
+              srcSet={hoverExtension?.srcSet}
+              width={hoverExtension?.width}
+              height={hoverExtension?.height}
+              alt={`${product.name} alternate model view`}
+              sizes={imageSizes}
+              loading="eager"
+              decoding="async"
+              onLoad={async e => {
+                const img = e.currentTarget;
+                try {
+                  await img.decode();
+                  if (img.naturalWidth > 0) setReadyHoverSrc(hoverSrc);
+                } catch {
+                  // Keep the primary photo visible if the alternate cannot be decoded.
+                }
+              }}
+              className={`absolute inset-0 w-full h-full object-contain bg-[#F2ECE1] pointer-events-none motion-safe:transition-opacity motion-safe:duration-500 ${hovered && readyHoverSrc === hoverSrc ? "opacity-100" : "opacity-0"}`}
+            />
+          )}
 
           {/* Bottom vignette overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 pointer-events-none" />
