@@ -1,0 +1,20 @@
+.placeholder {
+  position: relative;
+  overflow: hidden;
+  background-color: #ebe2d6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 25%, rgb(255 252 246 / 72%) 50%, transparent 75%);
+    animation: shimmer 1.65s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}

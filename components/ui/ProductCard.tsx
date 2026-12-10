@@ -11,6 +11,7 @@ import { addToCart } from "@/lib/cart";
 import StarRating from "./StarRating";
 import Price from "./Price";
 import Badge from "./Badge";
+import ProductCardPhoto from "./ProductCardPhoto";
 import { purchaseContents } from "@/lib/purchase-contents";
 import { showsFullOutfit } from "@/lib/product-media";
 import { useStorefront } from "@/components/StorefrontProvider";
@@ -100,7 +101,8 @@ export default function ProductCard({
       >
         <Link href={`/product/${product.id}`} className="block absolute inset-0" aria-label={`View ${product.name}`}>
           {/* Keep the model visible until the reviewed alternate has decoded. */}
-          <ResponsiveImage
+          <ProductCardPhoto
+            key={cardImage}
             src={cardImage}
             alt={product.name}
             loading={priority ? "eager" : "lazy"}

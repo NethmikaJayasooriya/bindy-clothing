@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer, { CartItem } from "@/components/CartDrawer";
 import ProductModal from "@/components/ProductModal";
+import CollectionLoading, { CollectionHeader, collectionGridClassName } from "@/components/CollectionLoading";
 import { getCart, addToCart, subscribe } from "@/lib/cart";
 import { ambientPlayer } from "@/lib/ambientSound";
 import {
@@ -126,22 +127,7 @@ function CollectionContent() {
       />
 
       {/* EDITORIAL HERO HEADER */}
-      <section className="pt-32 pb-14 px-4 sm:px-6 lg:px-8 bg-[#F2ECE1]/60 border-b border-[#DCC7AF]/40 text-center">
-        <div className="max-w-4xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.3em] text-[#C5A059] font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>ORIGINS &amp; SERENDIPITY</span>
-          </div>
-
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1F1E1D] leading-tight">
-            The Complete Collection
-          </h1>
-
-          <p className="font-serif italic text-base sm:text-lg text-[#78716A] max-w-2xl mx-auto leading-relaxed">
-            Dresses, thoughtful separates and handmade crochet. Explore the fabric, fit and design details of every BINDY piece.
-          </p>
-        </div>
-      </section>
+      <CollectionHeader />
 
       {/* MAIN CATALOGUE LAYOUT (SIDEBAR + GRID) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -426,7 +412,7 @@ function CollectionContent() {
           {/* PRODUCT GRID */}
           <div className="lg:col-span-3">
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+              <div className={collectionGridClassName}>
                 {filteredProducts.map((product, index) => (
                   <ProductCard
                     key={product.id}
@@ -487,7 +473,7 @@ function CollectionContent() {
 
 export default function CollectionPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center font-mono text-xs text-[#78716A]">Loading Collection...</div>}>
+    <Suspense fallback={<CollectionLoading />}>
       <CollectionContent />
     </Suspense>
   );

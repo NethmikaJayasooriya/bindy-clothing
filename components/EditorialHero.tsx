@@ -6,8 +6,10 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useStorefront } from "@/components/StorefrontProvider";
 import { DEFAULT_HERO } from "@/lib/store-types";
+import gardenHero from "@/data/garden-hero.json";
 import styles from "./EditorialHero.module.css";
 
+const gardenPhotos = new Map(gardenHero.map(slide => [slide.image, slide]));
 
 export interface EditorialHeroProps { isSplashActive?: boolean; onExploreCollection: () => void; }
 
@@ -44,11 +46,37 @@ export default function EditorialHero({ isSplashActive = false, onExploreCollect
   return (
     <section ref={heroRef} className={styles.hero} data-campaign-hero aria-roledescription="carousel" aria-label="The BINDY real life edit" style={{"--chapter-count":chapters.length} as React.CSSProperties}>
       <div className={styles.photographs}>
-        {chapters.map((item, index) => (
-          <div key={item.id} className={`${styles.scene} ${index === active ? styles.activeScene : ""}`} aria-hidden={index !== active}>
-            {(index === active || (photoReady && index === (active + 1) % chapters.length)) && <HeroImage src={item.image} opening={index===0} mobilePosition={item.mobile} alt={item.alt} loading={index === active ? "eager" : "lazy"} fetchPriority={index === active ? "high" : "low"} onLoad={() => { if(index === active) setPhotoReady(true); }} className={`absolute inset-0 h-full w-full ${styles.sceneImage}`} style={{ "--position": item.position, "--mobile-position": item.mobile } as React.CSSProperties} />}
-          </div>
-        ))}
+        {chapters.map((item, index) => {
+          const gardenPhoto = index > 0 ? gardenPhotos.get(item.image) : undefined;
+          const defaultDesktop = gardenPhoto?.position === item.position;
+          const defaultMobile = gardenPhoto?.mobile === item.mobile;
+          const desktopPosition = defaultDesktop ? item.position.replace(/ 50%$/, " 0%") : item.position;
+          const isActive = index === active;
+          const imageStyle = {
+            "--position": desktopPosition,
+            "--mobile-position": defaultMobile ? desktopPosition : item.mobile,
+            // The optimized portrait uses a different crop from the landscape source.
+            "--portrait-position": defaultMobile ? "85% 50%" : item.mobile,
+          } as React.CSSProperties;
+
+          return (
+            <div key={item.id} className={`${styles.scene} ${isActive ? styles.activeScene : ""} ${gardenPhoto ? styles.gardenScene : ""}`} aria-hidden={!isActive}>
+              {(isActive || (photoReady && index === (active + 1) % chapters.length)) && (
+                <HeroImage
+                  src={item.image}
+                  opening={index === 0}
+                  mobilePosition={item.mobile}
+                  alt={item.alt}
+                  loading={isActive ? "eager" : "lazy"}
+                  fetchPriority={isActive ? "high" : "low"}
+                  onLoad={() => { if (isActive) setPhotoReady(true); }}
+                  className={`absolute inset-0 h-full w-full ${styles.sceneImage}`}
+                  style={imageStyle}
+                />
+              )}
+            </div>
+          );
+        })}
         <Link className={styles.photoLink} href={chapter.link}><span>{chapter.product}</span><ArrowUpRight size={16} strokeWidth={1.4} /></Link>
       </div>
       <div className={`${styles.content} ${isSplashActive ? styles.primed : ""}`} key={chapter.id}>
