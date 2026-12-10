@@ -52,5 +52,47 @@
     "srcSet": "/images/optimized/card-extended-ocean-wash-chambray-shirt-midi-dress-5eaac2b8292f-360.webp 360w, /images/optimized/card-extended-ocean-wash-chambray-shirt-midi-dress-5eaac2b8292f-720.webp 720w, /images/optimized/card-extended-ocean-wash-chambray-shirt-midi-dress-5eaac2b8292f-1080.webp 1080w",
     "width": 720,
     "height": 960
+  },
+  "/images/optimized/catalogue-serendib-pearl-dress-bf1ae454becb.webp": {
+    "src": "/images/optimized/card-extended-serendib-pearl-dress-19119acf2a8d-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/optimized/card-extended-serendib-pearl-dress-19119acf2a8d-360.webp 360w, /images/optimized/card-extended-serendib-pearl-dress-19119acf2a8d-720.webp 720w, /images/optimized/card-extended-serendib-pearl-dress-19119acf2a8d-1080.webp 1080w"
+  },
+  "/images/optimized/catalogue-rose-stripe-shirt-dab491aa6ce6.webp": {
+    "src": "/images/optimized/card-extended-rose-stripe-shirt-7fb4284d5b6e-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/optimized/card-extended-rose-stripe-shirt-7fb4284d5b6e-360.webp 360w, /images/optimized/card-extended-rose-stripe-shirt-7fb4284d5b6e-720.webp 720w, /images/optimized/card-extended-rose-stripe-shirt-7fb4284d5b6e-1080.webp 1080w"
+  },
+  "/images/optimized/catalogue-sunlit-paisley-shorts-85a7b245dd5f.webp": {
+    "src": "/images/optimized/card-extended-sunlit-paisley-shorts-d4561b3d2cae-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/optimized/card-extended-sunlit-paisley-shorts-d4561b3d2cae-360.webp 360w, /images/optimized/card-extended-sunlit-paisley-shorts-d4561b3d2cae-720.webp 720w, /images/optimized/card-extended-sunlit-paisley-shorts-d4561b3d2cae-1080.webp 1080w"
+  },
+  "/images/optimized/catalogue-gingham-wander-maxi-skirt-2d74fab16e67.webp": {
+    "src": "/images/optimized/card-extended-gingham-wander-maxi-skirt-deae3794d162-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/optimized/card-extended-gingham-wander-maxi-skirt-deae3794d162-360.webp 360w, /images/optimized/card-extended-gingham-wander-maxi-skirt-deae3794d162-720.webp 720w, /images/optimized/card-extended-gingham-wander-maxi-skirt-deae3794d162-1080.webp 1080w"
+  },
+  "/images/optimized/catalogue-sunlit-paisley-shirt-265c5d8dfc1f.webp": {
+    "src": "/images/optimized/card-extended-sunlit-paisley-shirt-19e78564c8b3-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/optimized/card-extended-sunlit-paisley-shirt-19e78564c8b3-360.webp 360w, /images/optimized/card-extended-sunlit-paisley-shirt-19e78564c8b3-720.webp 720w, /images/optimized/card-extended-sunlit-paisley-shirt-19e78564c8b3-1080.webp 1080w"
+  },
+  "/images/optimized/hover-rose-stripe-shirt-08da3c0c464d.webp": {
+    "src": "/images/optimized/card-extended-rose-stripe-shirt-hover-7d1dbc9f7c7b-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/optimized/card-extended-rose-stripe-shirt-hover-7d1dbc9f7c7b-360.webp 360w, /images/optimized/card-extended-rose-stripe-shirt-hover-7d1dbc9f7c7b-720.webp 720w, /images/optimized/card-extended-rose-stripe-shirt-hover-7d1dbc9f7c7b-1080.webp 1080w"
+  },
+  "/images/optimized/hover-gingham-wander-maxi-skirt-0631e87fe70d.webp": {
+    "src": "/images/optimized/card-extended-gingham-wander-maxi-skirt-hover-13be659ecc4b-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/optimized/card-extended-gingham-wander-maxi-skirt-hover-13be659ecc4b-360.webp 360w, /images/optimized/card-extended-gingham-wander-maxi-skirt-hover-13be659ecc4b-720.webp 720w, /images/optimized/card-extended-gingham-wander-maxi-skirt-hover-13be659ecc4b-1080.webp 1080w"
   }
 }
