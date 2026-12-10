@@ -137,6 +137,18 @@ export function applyAction(state: StoreState, action: string, v: Input): unknow
       state.promotions=v.promotions.map(raw=>{const p=object(raw);const link=required(p.link,"Promotion link",300);if(!/^\/(?!\/)/.test(link)||link.includes("\\")) throw new StoreError("Use a link to a page on this store."); const startsAt=optionalDate(p.startsAt),endsAt=optionalDate(p.endsAt);if(startsAt&&endsAt&&endsAt<startsAt)throw new StoreError("The end date must follow the start date.");const code=text(p.code,30).toUpperCase();if(code&&!state.discounts.some(d=>d.code===code&&d.active))throw new StoreError("Choose an active discount code, or leave the code blank.");return {id:text(p.id,100)||randomUUID(),title:required(p.title,"Promotion title",100),description:text(p.description,300),code,link,startsAt,endsAt,published:p.published===true};});return;
     }
     case "save-product": return saveProduct(state, v);
+    case "remove-product-review": {
+      const productId = required(v.productId, "Product ID");
+      const reviewId = required(v.reviewId, "Review ID");
+      const product = state.products.find(p => p.id === productId);
+      if (!product) throw new StoreError("Product not found.", 404);
+      const reviews = product.reviews ?? [];
+      if (!reviews.some(review => review.id === reviewId)) throw new StoreError("Review not found on this product.", 404);
+
+      product.reviews = reviews.filter(review => review.id !== reviewId);
+      product.updatedAt = new Date().toISOString();
+      return { removedReviewId: reviewId };
+    }
     case "delete-product": {
       const id = required(v.id || v.slug, "Product ID");
       const idx = state.products.findIndex(p => p.id === id);

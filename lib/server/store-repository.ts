@@ -15,6 +15,7 @@ import { payhereMode,payhereReady } from "./payhere";
 import {codSettings} from "@/lib/cod";
 export { RequestError as StoreError } from "./request-security";
 import { PRODUCTS } from "@/data/products";
+import { storedProductReviews } from "@/lib/products";
 import { DEFAULT_HERO, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, type StoreState, type StoreProduct, type PublicStore, type PublicProduct } from "@/lib/store-types";
 import { registerCategorySlug } from "@/lib/categories-config";
 
@@ -53,7 +54,13 @@ let initializing: Promise<void> | undefined;
 function cleanStoreMedia(state: StoreState): StoreState {
   const categories = state.categories && state.categories.length ? state.categories : structuredClone(DEFAULT_CATEGORIES);
   categories.forEach(c => registerCategorySlug(c.slug));
-  return {...state, categories, products:state.products.map(p=>cleanProductMedia({...p,status:isRetiredProduct(p.id)?"archived":p.status,styleWith:p.styleWith?.filter(id=>!isRetiredProduct(id))})), media:state.media.filter(m=>currentImageSource(m.url)===m.url), orders:state.orders.map(o=>({...o,items:o.items.map(i=>({...i,image:currentImageSource(i.image)}))}))};
+  const products = state.products.map(product => cleanProductMedia({
+    ...product,
+    reviews: storedProductReviews(product.reviews),
+    status: isRetiredProduct(product.id) ? "archived" : product.status,
+    styleWith: product.styleWith?.filter(id => !isRetiredProduct(id)),
+  }));
+  return {...state, categories, products, media:state.media.filter(m=>currentImageSource(m.url)===m.url), orders:state.orders.map(o=>({...o,items:o.items.map(i=>({...i,image:currentImageSource(i.image)}))}))};
 }
 export async function readStore(): Promise<StoreState> {
   if (hasDatabase()) {

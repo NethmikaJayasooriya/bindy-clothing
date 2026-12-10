@@ -2036,7 +2036,14 @@ export function getProductSeedIndex(id: string): number | undefined {
 // records remain editable in admin and are never overwritten during reads.
 export const PRODUCTS: Product[] = (catalogueReference.products as Product[])
   .filter(product => !isRetiredProduct(product.id))
-  .map(product => cleanProductMedia({ ...product, styleWith: product.styleWith?.filter(id => !isRetiredProduct(id)) }));
+  .map(product => cleanProductMedia({ ...product, reviews: [], styleWith: product.styleWith?.filter(id => !isRetiredProduct(id)) }));
+
+// Older store documents can still contain sample testimonials copied from the catalogue.
+const seedReviewIds = new Set(CATALOGUE_PRODUCTS.flatMap(product => product.reviews.map(review => review.id)));
+
+export function storedProductReviews(reviews?: Review[] | null): Review[] {
+  return (reviews ?? []).filter(review => !seedReviewIds.has(review.id));
+}
 
 export const CATEGORIES: (Category | "All")[] = [
   "All",
