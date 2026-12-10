@@ -83,7 +83,7 @@ export default function EditorialHero({ isSplashActive = false, onExploreCollect
         <p className={styles.eyebrow}><span />{chapter.label}</p>
         <h1 className={styles.title}>
           <span className="sr-only">BINDY Clothing · </span>
-          <span className={styles.titleLead}>{chapter.title}</span>
+          <span className={styles.titleLead}>{chapter.title}</span>{" "}
           <span className={styles.titleFinish}>{chapter.italic}</span>
         </h1>
         <p className={styles.note}>{chapter.note}</p>

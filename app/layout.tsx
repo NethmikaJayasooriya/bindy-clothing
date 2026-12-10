@@ -8,7 +8,7 @@ import { CurrencyProvider } from "@/components/CurrencyContext";
 import SocialRail from "@/components/SocialRail";
 import JsonLd from "@/components/JsonLd";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
-import { SITE_URL, DEFAULT_DESCRIPTION, brandSchema, BRAND_KEYWORDS } from "@/lib/seo";
+import { SITE_URL, DEFAULT_DESCRIPTION, brandSchema, BRAND_KEYWORDS, OG_IMAGE } from "@/lib/seo";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -81,7 +81,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     referrer: "no-referrer",
     title: {
-      default: "BINDY Clothing · Official Store | Women's Fashion Australia & Sri Lanka",
+      default: "BINDY Clothing | Official Store · Women's Fashion Australia & Sri Lanka",
       template: "%s | BINDY Clothing",
     },
     description: DEFAULT_DESCRIPTION,
@@ -93,27 +93,29 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: SITE_URL,
     },
+    category: "fashion",
     openGraph: {
       type: "website",
       locale: "en_AU",
+      alternateLocale: ["en_LK"],
       url: SITE_URL,
       siteName: "BINDY Clothing",
-      title: "BINDY Clothing · Official Store | Women's Fashion Australia & Sri Lanka",
+      title: "BINDY Clothing | Official Store · Women's Fashion Australia & Sri Lanka",
       description: DEFAULT_DESCRIPTION,
       images: [
         {
-          url: `${SITE_URL}/images/bindi-real/campaign-together.webp`,
-          width: 1200,
-          height: 630,
-          alt: "BINDY Clothing — Handloom Women's Fashion Australia & Sri Lanka",
+          url: `${SITE_URL}${OG_IMAGE.url}`,
+          width: OG_IMAGE.width,
+          height: OG_IMAGE.height,
+          alt: "BINDY Clothing: women's fashion designed in Australia, made in Sri Lanka",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "BINDY Clothing · Official Store",
+      title: "BINDY Clothing | Official Store",
       description: DEFAULT_DESCRIPTION,
-      images: [`${SITE_URL}/images/bindi-real/campaign-together.webp`],
+      images: [`${SITE_URL}${OG_IMAGE.url}`],
     },
     robots: {
       index: true,
@@ -145,7 +147,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <body
         // Browser extensions can add body attributes before hydration (for
         // example cz-shortcut-listen). Keep child hydration checks enabled.

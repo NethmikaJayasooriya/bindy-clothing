@@ -7,7 +7,7 @@ import { pageMetadata, collectionSchema, breadcrumbs } from "@/lib/seo";
 import { readPublicStore } from "@/lib/server/store-repository";
 export async function generateMetadata({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}):Promise<Metadata> {
   const query = await searchParams;
-  return { ...pageMetadata("Shop Women's Clothing", "Shop the BINDY wardrobe: dresses, tops, blouses, skirts, trousers and matching sets. Browse available pieces by category, colour, size and occasion.", "/collection"), ...(Object.keys(query).length ? {robots:{index:false,follow:true}} : {}) };
+  return { ...pageMetadata("Shop All Women's Clothing · BINDY Clothing Collection", "Shop the full BINDY Clothing collection: dresses, tops, blouses, skirts, trousers and matching sets. Browse available pieces by category, colour, size and occasion.", "/collection"), ...(Object.keys(query).length ? {robots:{index:false,follow:true}} : {}) };
 }
 async function CollectionWithSchema() {
   const {products} = await readPublicStore();

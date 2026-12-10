@@ -4,7 +4,7 @@ import { getCanonicalProductId } from "@/lib/products";
 import { readPublicStore } from "@/lib/server/store-repository";
 import ProductDetail from "@/components/ProductDetail";
 import JsonLd from "@/components/JsonLd";
-import { pageMetadata, productSchema, breadcrumbs, CATEGORY_PAGES } from "@/lib/seo";
+import { pageMetadata, productSchema, breadcrumbs, CATEGORY_PAGES, snippet } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata> {
  const {slug}=await params;
@@ -12,7 +12,9 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
  if(id!==slug)permanentRedirect(`/product/${id}`);
  const p=(await readPublicStore()).products.find(p=>p.id===id);
  if(!p)notFound();
- return pageMetadata(p.name,p.description,`/product/${p.id}`,p.image);
+ const kind:Record<string,string>={"Dresses":"Women's Dress","Tops & Blouses":"Women's Top","Skirts & Pants":"Women's Bottoms","Two Piece Sets":"Women's Two-Piece Set"};
+ const label=kind[p.category];
+ return pageMetadata(label?`${p.name} · ${label}`:p.name,snippet(`${p.name} by BINDY Clothing. ${p.description}`),`/product/${p.id}`,p.image);
 }
 export default async function ProductPage({params}:{params:Promise<{slug:string}>}) {
  const id=getCanonicalProductId((await params).slug);

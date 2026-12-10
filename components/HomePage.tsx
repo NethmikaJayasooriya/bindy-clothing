@@ -14,6 +14,7 @@ import EditorialHero from "@/components/EditorialHero";
 import HeritageTicker from "@/components/HeritageTicker";
 const SpotlightSection = dynamic(() => import("@/components/home/SpotlightSection"));
 import PublishedPromotions from "@/components/home/PublishedPromotions";
+import BrandIntro from "@/components/home/BrandIntro";
 import BrowseSection from "@/components/home/BrowseSection";
 const ShopTheLookSection = dynamic(() => import("@/components/home/ShopTheLookSection"));
 const JourneySignup = dynamic(() => import("@/components/home/NewsletterSignup"));
@@ -191,6 +192,9 @@ export default function Home() {
         /></DeferredSection>}
 
         <PublishedPromotions/>
+
+        {/* Crawlable brand answer block (SEO / AEO / GEO) */}
+        <BrandIntro />
 
         {/* BELOW-THE-FOLD SECTIONS (High-Performance content-visibility: auto) */}
         <div className="content-auto">

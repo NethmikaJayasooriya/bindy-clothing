@@ -9,10 +9,13 @@ async function resolveCategory(slug: string) {
   const store = await readPublicStore();
   const custom = store.categories?.find(c => c.slug === slug);
   if (custom) {
+    // Built-in categories keep their search-tuned titles; the root title
+    // template appends "| BINDY Clothing" once, so never add it here.
+    const preset = Object.prototype.hasOwnProperty.call(CATEGORY_PAGES, slug) ? CATEGORY_PAGES[slug] : undefined;
     return {
       name: custom.name,
-      title: `${custom.name} | BINDY Clothing`,
-      description: custom.description || `Explore ${custom.name} by BINDY Clothing.`
+      title: preset?.title || `Women's ${custom.name} Online`,
+      description: custom.description || preset?.description || `Shop ${custom.name} by BINDY Clothing, designed in Australia and made in Sri Lanka.`
     };
   }
   return Object.prototype.hasOwnProperty.call(CATEGORY_PAGES, slug) ? CATEGORY_PAGES[slug] : undefined;
