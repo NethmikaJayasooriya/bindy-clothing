@@ -1,20 +1,34 @@
 import { Sparkles } from "lucide-react";
+import CollectionHeroVideo from "@/components/CollectionHeroVideo";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import styles from "@/components/ui/ProductSkeleton.module.css";
 
 export const collectionGridClassName = "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8";
 
-export function CollectionHeader() {
+export function CollectionHeader({ playVideo = false }: { playVideo?: boolean }) {
   return (
-    <section className="pt-32 pb-14 px-4 sm:px-6 lg:px-8 bg-[#F2ECE1]/60 border-b border-[#DCC7AF]/40 text-center">
-      <div className="max-w-4xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.3em] text-[#C5A059] font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
+    <section className="relative isolate flex min-h-[25rem] items-center justify-center overflow-hidden bg-[#221e1b] px-4 pb-16 pt-32 text-center text-white sm:min-h-[29rem] sm:px-6 lg:min-h-[34rem] lg:px-8">
+      <div className="absolute inset-0 top-24 min-[701px]:top-0">
+        <ResponsiveImage
+          src="/images/collection-studio-poster.webp"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_25%]"
+        />
+        {playVideo && <CollectionHeroVideo />}
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black/20 via-black/[.58] to-black/[.55]" />
+      <div className="relative z-10 mx-auto max-w-4xl space-y-3">
+        <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-[#ECD09C]">
+          <Sparkles className="h-3.5 w-3.5" />
           <span>ORIGINS &amp; SERENDIPITY</span>
         </div>
-        <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1F1E1D] leading-tight">
+        <h1 className="font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
           The Complete Collection
         </h1>
-        <p className="font-serif italic text-base sm:text-lg text-[#78716A] max-w-2xl mx-auto leading-relaxed">
+        <p className="mx-auto max-w-2xl font-serif text-base italic leading-relaxed text-[#FAF7F2] sm:text-lg">
           Dresses, thoughtful separates and handmade crochet. Explore the fabric, fit and design details of every BINDY piece.
         </p>
       </div>

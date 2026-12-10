@@ -94,5 +94,11 @@
     "width": 720,
     "height": 960,
     "srcSet": "/images/optimized/card-extended-gingham-wander-maxi-skirt-hover-13be659ecc4b-360.webp 360w, /images/optimized/card-extended-gingham-wander-maxi-skirt-hover-13be659ecc4b-720.webp 720w, /images/optimized/card-extended-gingham-wander-maxi-skirt-hover-13be659ecc4b-1080.webp 1080w"
+  },
+  "/images/optimized/catalogue-crimson-lotus-dress-f4f5862d3e78.webp": {
+    "src": "/images/optimized/card-extended-crimson-lotus-dress-00a5d7a5f8ba-720.webp",
+    "srcSet": "/images/optimized/card-extended-crimson-lotus-dress-00a5d7a5f8ba-360.webp 360w, /images/optimized/card-extended-crimson-lotus-dress-00a5d7a5f8ba-720.webp 720w, /images/optimized/card-extended-crimson-lotus-dress-00a5d7a5f8ba-1080.webp 1080w",
+    "width": 720,
+    "height": 960
   }
 }
