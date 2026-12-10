@@ -13,11 +13,10 @@ import Price from "./Price";
 import Badge from "./Badge";
 import ProductCardPhoto from "./ProductCardPhoto";
 import { purchaseContents } from "@/lib/purchase-contents";
-import { showsFullOutfit } from "@/lib/product-media";
 import { useStorefront } from "@/components/StorefrontProvider";
 import { productDisplayName, productOptions, hasCrochetDesignOptions } from '@/lib/product-variants';
 import reviewedHoverPhotos from '@/data/product-card-hover.json';
-import { productPhotoFraming, productPhotoSizes } from '@/lib/product-photo-framing';
+import { productPhotoFraming } from '@/lib/product-photo-framing';
 import { isSizeSoldOut, isProductSoldOut, getFirstAvailableSize } from "@/lib/stock";
 
 export interface ProductCardProps {
@@ -69,7 +68,6 @@ export default function ProductCard({
   const inWishlist = isInWishlist(product.id);
   const rating = getAverageRating(product);
   const contents = purchaseContents(product);
-  const fullOutfit = showsFullOutfit(product) || Boolean(product.catalogueCode);
 
   const productSoldOut = isProductSoldOut(product);
   const effectiveStockStatus = productSoldOut ? "sold_out" : (product.inventoryStatus || stockStatus);
@@ -108,9 +106,8 @@ export default function ProductCard({
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             decoding="async"
-            sizes={productPhotoSizes(product,cardImage,imageSizes)}
-            style={framing}
-            className={`absolute inset-0 w-full h-full ${fullOutfit ? "object-contain" : "object-cover"} motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.045]`}
+            sizes={imageSizes}
+            className="absolute inset-0 w-full h-full object-contain"
           />
           {hoverRequested&&hoverSrc&&<ResponsiveImage src={hoverSrc} alt={`${product.name} alternate model view`} sizes={imageSizes} loading="eager" decoding="async" onLoad={async e=>{const img=e.currentTarget;try{await img.decode();if(img.naturalWidth>0)setReadyHoverSrc(hoverSrc);}catch{/* Keep the original photo visible if decoding fails. */}}} className={`absolute inset-0 w-full h-full object-contain bg-[#F2ECE1] pointer-events-none motion-safe:transition-opacity motion-safe:duration-500 ${hovered&&readyHoverSrc===hoverSrc?'opacity-100':'opacity-0'}`}/>}
 

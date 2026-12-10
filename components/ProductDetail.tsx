@@ -267,6 +267,20 @@ export default function ProductDetail({ product: initialProduct }: { product: Pr
     setActiveAccordion((curr) => (curr === key ? null : key));
   };
 
+  const savedToWishlist = isInWishlist(product.id);
+  const wishlistToggle = (
+    <button
+      type="button"
+      onClick={() => toggleWishlist(product)}
+      className="flex min-h-[52px] w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-transparent text-charcoal transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+      title={savedToWishlist ? "Saved in Wishlist" : "Save to Wishlist"}
+      aria-label="Save to wishlist"
+      aria-pressed={savedToWishlist}
+    >
+      <Heart className={`h-5 w-5 ${savedToWishlist ? "fill-gold text-gold" : ""}`} />
+    </button>
+  );
+
   return (
     <main className="min-h-screen bg-paper text-charcoal selection:bg-gold/20">
       {/* 1. LUXURY BOUTIQUE HEADER */}
@@ -717,23 +731,7 @@ export default function ProductDetail({ product: initialProduct }: { product: Pr
                   <Bell className="w-4 h-4 text-gold" />
                   <span>Notify Me When Restocked</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => toggleWishlist(product)}
-                  className={`px-4.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-center min-h-[52px] ${
-                    isInWishlist(product.id)
-                      ? "border-gold bg-gold/15 text-gold shadow-sm ring-1 ring-gold/40"
-                      : "border-sand/60 text-charcoal hover:border-gold hover:text-gold bg-paper-light"
-                  }`}
-                  title={isInWishlist(product.id) ? "Saved in Wishlist" : "Save to Wishlist"}
-                  aria-label="Wishlist toggle"
-                >
-                  <Heart
-                    className={`w-5 h-5 ${
-                      isInWishlist(product.id) ? "fill-gold text-gold" : ""
-                    }`}
-                  />
-                </button>
+                {wishlistToggle}
               </div>
               <div className="p-3.5 rounded-2xl bg-paper-dark border border-sand/50 text-xs text-charcoal/80 flex items-start gap-2.5">
                 <Info className="w-4 h-4 text-gold shrink-0 mt-0.5" />
@@ -786,24 +784,7 @@ export default function ProductDetail({ product: initialProduct }: { product: Pr
                   <span>{added ? "Added to Bag!" : !size ? "Select a Size" : sizeAvailability[size] === "sold_out" ? "Sold Out" : "Add to Bag"}</span>
                 </button>
 
-                {/* Wishlist Toggle Button */}
-                <button
-                  type="button"
-                  onClick={() => toggleWishlist(product)}
-                  className={`px-4.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-center min-h-[52px] ${
-                    isInWishlist(product.id)
-                      ? "border-gold bg-gold/15 text-gold shadow-sm ring-1 ring-gold/40"
-                      : "border-sand/60 text-charcoal hover:border-gold hover:text-gold bg-paper-light"
-                  }`}
-                  title={isInWishlist(product.id) ? "Saved in Wishlist" : "Save to Wishlist"}
-                  aria-label="Wishlist toggle"
-                >
-                  <Heart
-                    className={`w-5 h-5 ${
-                      isInWishlist(product.id) ? "fill-gold text-gold" : ""
-                    }`}
-                  />
-                </button>
+                {wishlistToggle}
               </div>
 
               {/* Express Checkout / Buy Now */}
